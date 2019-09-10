@@ -3,7 +3,7 @@
 cd d:
 d:
 cd D:\Repos\FestivalGifts\bin\Debug\netcoreapp2.1
-dotnet FestivalGifts.dll --urls="http://*:44352" --ip="192.168.0.107" --port="44352"
+dotnet FestivalGifts.dll --urls="http://*:44352" --ip="192.168.0.107" --port="44352" --weight=6
 ````
 ###### 注意congfig：不能根据配置调整环境（默认为production），需将connectionString等配置参数写进appsettings.json
 ###### 遇到的问题：未经处理的异常：System.Net.Sockets.SocketException: 以一种访问权限不允许的方式做了一个访问套接字的尝试
@@ -45,7 +45,7 @@ Main:
                 Name = "FestivalGifts", // 服务名称（分组，对调用者公开的名称）
                 Address = ip, 
                 Port = port,
-                Tags = new string[] { }, // 扩展参数
+                Tags = new string[] {_configuration["weight"] }, // 扩展参数
                 Check = new AgentServiceCheck() {
                     DeregisterCriticalServiceAfter = TimeSpan.FromSeconds(5), // 服务停止多久后反注册
                     Interval = TimeSpan.FromSeconds(10), // 心跳检测间隔
@@ -57,3 +57,95 @@ Main:
 ###### 6、startup启动consul注册
 ` Configuration.RegistConsul();`
 
+#### 服务消费
+````
+[HttpGet("show")]
+        public IActionResult Show()
+        {
+            using (ConsulClient consulClient = new ConsulClient(c => c.Address = new Uri("http://localhost:8500")))
+            {
+                Dictionary<string, AgentService> services = consulClient.Agent.Services().Result.Response;
+                foreach (var item in services)
+                {
+                    _logger.Debug($"{item.Key},{item.Value.Address},{item.Value.ID},{item.Value.Service},{item.Value.Port},{string.Join(',', item.Value.Tags)}");
+                }
+
+                // 获取名为“FestivalGifts”的服务
+                var agentServices = services.Where(s => s.Value.Service.Equals("FestivalGifts", StringComparison.CurrentCultureIgnoreCase)).Select(s => s.Value);
+
+                // 1、通过TickCount对服务器个数取模，随机取出一个服务，避免轮询的负载均衡策略需要计数加锁问题
+                // var agentService = agentServices.ElementAt(Environment.TickCount % agentServices.Count());
+                // _logger.Debug($"{agentService.Address},{agentService.ID},{agentService.Service},{agentService.Port}");
+
+                // 2、通过权重策略挑选服务
+                var serviceWeight = agentServices.Select(s =>
+                {
+                    int weight = 1;
+                    if (s.Tags != null && s.Tags.Length > 0 && int.TryParse(s.Tags[0], out weight)) // todo:A
+                    {
+
+                    }
+                    KeyValuePair<AgentService, int> keyValuePair = new KeyValuePair<AgentService, int>(s, weight);
+                    return keyValuePair;
+                });
+
+                List<AgentService> servicesList = new List<AgentService>();
+                foreach (var item in serviceWeight)
+                {
+                    for (int i = 0; i < item.Value; i++)
+                    {
+                        servicesList.Add(item.Key);
+                    }
+                }
+                int total = serviceWeight.Sum(s => s.Value);
+                Random r = new Random();
+                int index = r.Next(0, total);
+                var agentService = servicesList[index];
+                _logger.Debug($"{agentService.Address},{agentService.ID},{agentService.Service},{agentService.Port}");
+                // 3、利用用户ip策略
+
+            }
+
+            return Ok();
+        }
+````
+#### 服务调用
+````
+ [HttpGet("invoke")]
+        public IActionResult Invoke()
+        {
+            string strDefault = $"http://FestivalGifts/api/bill/test"; // 准备调用的接口
+            // consul的作用就是将“http://FestivalGifts/api/bill/test”替换为“http://192.168.0.107:44352api/bill/test”
+            string urlTarget = ResolveUrlAsync(strDefault);
+            using (HttpClient httpClient = new HttpClient())
+            {
+                // todo:建议名称快捷键
+                HttpRequestMessage requestMessage = new HttpRequestMessage();
+                requestMessage.Method = HttpMethod.Get;
+                requestMessage.RequestUri = new Uri(urlTarget);
+                var result = httpClient.SendAsync(requestMessage).Result;
+                _logger.Debug(result.Content.ReadAsStringAsync().Result); // todo:B
+            }
+
+            return Ok();
+        }
+
+        private string ResolveUrlAsync(string strDefault)
+        {
+            Uri uri = new Uri(strDefault);
+            string serviceName = uri.Host;
+            string rootUrl = GetServiceAddress(serviceName);
+            return uri.Scheme + "://" + rootUrl + uri.PathAndQuery;
+        }
+
+        private string GetServiceAddress(string serviceName)
+        {
+            using (ConsulClient consulClient = new ConsulClient(c => c.Address = new Uri($"http://localhost:8500")))
+            {
+                Dictionary<string, AgentService> services = consulClient.Agent.Services().Result.Response;
+                var agentServices = services.Where(s => s.Value.Service.Equals(serviceName, StringComparison.CurrentCultureIgnoreCase)).Select(s => s.Value);
+                var agentService = agentServices.ElementAt(Environment.TickCount % agentServices.Count());
+                return $"{agentService.Address}:{agentService.Port}";
+            }
+        }
+````
