@@ -83,7 +83,24 @@ Main:
                     int weight = 1;
                     if (s.Tags != null && s.Tags.Length > 0 && int.TryParse(s.Tags[0], out weight)) // todo:A
                     {
+                        // int i = -1;
+                        // bool b = int.TryParse(null, out i);
+                        // 执行完毕后，b等于false，i等于0，而不是等于-1，切记。
 
+                        // int i = -1;
+                        // bool b = int.TryParse("123", out i);
+                        // 执行完毕后，b等于true，i等于123；
+                        // 1、(int)是一种类型转换；当我们觟nt类型到long,float,double,decimal类型，可以使用隐式转换，但是当我们从 
+                        // long类型到int类型就需要使用显式转换，否则会产生编译错误。
+
+                        // 2、int.Parse()是一种类容转换；表示将数字内容的字符串转为int类型。  
+
+                        // 如果字符串为空，则抛出ArgumentNullException异常；  
+                        // 如果字符串内容不是数字，则抛出FormatException异常；  
+                        // 如果字符串内容所表示数字超出int类型可表示的范围，则抛出OverflowException异常；
+
+                        // 3、int.TryParse与 int.Parse 又较为类似，但它不会产生异常，转换成功返回 true，转换失败返回 false。  
+                        // 最后一个参数为输出值，如果转换失败，输出值为 0，如果转换成功，输出值为转换后的int值
                     }
                     KeyValuePair<AgentService, int> keyValuePair = new KeyValuePair<AgentService, int>(s, weight);
                     return keyValuePair;
