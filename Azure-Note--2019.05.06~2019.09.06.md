@@ -206,5 +206,5 @@ CONVERT(value, type);
 CAST()   and   CONVERT(...   USING   ...)   是标准SQL语法。CONVERT()的非USING   格式是ofis   ODBC语法。
 带有USING的CONVERT()   被用来在不同的字符集之间转化数据。在MySQL中,   自动译码名和相应的字符集名称相同。例如。   这个语句将服务器的默认字符集中的字符串   'abc'转化为utf8字符集中相应的字符串：
 SELECT   CONVERT('abc'   USING   utf8);
-https://www.cnblogs.com/wxb-km/p/4977287.html
 ````
+https://www.cnblogs.com/wxb-km/p/4977287.html
