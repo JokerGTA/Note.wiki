@@ -183,3 +183,28 @@ Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);// 需要注册实
 Encoding e = Encoding.GetEncoding("GB2312");
 query = query.OrderBy(u => System.Web.HttpUtility.UrlEncode(u.PeopleName, e));
 ````
+#### Mysql 字段类型转换
+````
+MySQL 的CAST()和CONVERT()函数可用来获取一个类型的值，并产生另一个类型的值。两者具体的语法如下：
+
+CAST(value as type);
+CONVERT(value, type);
+就是CAST(xxx AS 类型), CONVERT(xxx,类型)。
+
+可以转换的类型是有限制的。这个类型可以是以下值其中的一个：
+
+二进制，同带binary前缀的效果 :BINARY[(N)]
+字符型，可带参数 : CHAR[(N)]
+日期 : DATE
+时间: TIME
+日期时间型 : DATETIME
+浮点数 : DECIMAL
+整数 : SIGNED
+无符号整数 : UNSIGNED
+假如给定了随意长度N，则 BINARY[N] 使cast使用该参数的不多于   N   个字节。同样的，CHAR[N]会使cast使用该参数的不多于N   个字符。
+
+CAST()   and   CONVERT(...   USING   ...)   是标准SQL语法。CONVERT()的非USING   格式是ofis   ODBC语法。
+带有USING的CONVERT()   被用来在不同的字符集之间转化数据。在MySQL中,   自动译码名和相应的字符集名称相同。例如。   这个语句将服务器的默认字符集中的字符串   'abc'转化为utf8字符集中相应的字符串：
+SELECT   CONVERT('abc'   USING   utf8);
+https://www.cnblogs.com/wxb-km/p/4977287.html
+````
