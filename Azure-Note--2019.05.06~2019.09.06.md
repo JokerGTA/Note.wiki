@@ -210,3 +210,7 @@ SELECT   CONVERT('abc'   USING   utf8);
 https://www.cnblogs.com/wxb-km/p/4977287.html
 #### Mysql 中的bit类型
 https://blog.csdn.net/ldb987/article/details/83312825 
+#### Mysql 从一张表复制数据到另一张表
+INSERT INTO book_copy SELECT * FROM book (全部复制);
+MySQL将一张表的某些列数据，复制到另外一张表，并且修改某些内容。方法同上， 只是查询的时候使用REPLACE(str,from_str,to_str) 函数:
+INSERT INTO t_topic_content(content,topicId)  SELECT REPLACE(content, 'aa', 'bb'),id FROM t_topic
