@@ -208,3 +208,5 @@ CAST()   and   CONVERT(...   USING   ...)   是标准SQL语法。CONVERT()的非
 SELECT   CONVERT('abc'   USING   utf8);
 ````
 https://www.cnblogs.com/wxb-km/p/4977287.html
+#### Mysql 中的bit类型
+https://blog.csdn.net/ldb987/article/details/83312825 
