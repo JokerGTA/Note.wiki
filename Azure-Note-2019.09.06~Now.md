@@ -239,7 +239,7 @@ SaveChanges()->SaveChanges(bool acceptAllChangesOnSuccess)
   public void ConfigureServices(IServiceCollection services)
         {
             //services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_1);
-            services.AddOcelot(Configuration);
+            services.AddOcelot(Configuration).AddConsul();
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -263,5 +263,9 @@ dotnet OcelotGetway.dll --urls="http://*:9527" --ip="192.168.0.107" --port="9527
 6、调用 
 http://localhost:9527/T5726/bill/test
 调用失败原因（上下参数{Url}区分大小写）
+7、添加服务发现
+Nuget安装Ocelot.provider.consul
 ````
 #### Host映射端口文件
+1、设置Consul域名或端口
+2、设置Consul调用策略
