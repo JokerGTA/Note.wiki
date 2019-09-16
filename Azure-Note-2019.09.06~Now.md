@@ -215,6 +215,25 @@ SaveChanges()->SaveChanges(bool acceptAllChangesOnSuccess)
       ]
     }
   ]
+    {
+      "DownstreamPathTemplate": "/api/{url}", //下游请求地址模板
+      "DownstreamScheme": "http", //请求协议，目前应该是支持http和https
+      "UseServiceDiscovery": true,
+      "ServiceName": "FestivalGifts", //服务名称，服务发现时必填
+      "UpstreamPathTemplate": "/T5727/{url}", //请求路径模板
+      "UpstreamHttpMethod": [ //请求方法数组
+        "Get",
+        "Post"
+      ],
+      "GlobalConfiguration": {
+        "BaseUrl": "localhost:9527",
+        "ServiceDiscoveryProvider": {
+          "Host": "localhost",
+          "Port": "8500"
+        },
+        "Type":"Consul" 
+      }
+    }
 <a href="https://www.cnblogs.com/yotsuki/p/7928095.html">https://www.cnblogs.com/yotsuki/p/7928095.html</a>（设置始终复制）
 4、设置StartUp配置
   public void ConfigureServices(IServiceCollection services)
