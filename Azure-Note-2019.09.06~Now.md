@@ -171,3 +171,38 @@ Main:
 true=>在保存到基础数据库之前发现对实体实例的任何更改
 SaveChanges()->SaveChanges(bool acceptAllChangesOnSuccess)
 ````
+#### Ocelot
+````
+1、Nuget引入Ocelot
+2、设置Program.cs配置文件路径
+   public static IWebHostBuilder CreateWebHostBuilder(string[] args) =>
+            WebHost.CreateDefaultBuilder(args)
+                .UseStartup<Startup>()
+            .ConfigureAppConfiguration(cfg=> {
+                cfg.AddJsonFile("configuration.json", optional: false, reloadOnChange: true);
+            });
+3、添加配置文件https://www.cnblogs.com/yotsuki/p/7928095.html（设置始终复制）
+4、设置StartUp配置
+  public void ConfigureServices(IServiceCollection services)
+        {
+            //services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_1);
+            services.AddOcelot(Configuration);
+        }
+
+        // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
+        [Obsolete]
+        public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+        {
+            if (env.IsDevelopment())
+            {
+                app.UseDeveloperExceptionPage();
+            }
+            else
+            {
+                app.UseHsts();
+            }
+            app.UseOcelot().Wait(); // 异步
+            //app.UseHttpsRedirection();
+            //app.UseMvc();
+        }
+````
