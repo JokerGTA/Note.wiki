@@ -181,7 +181,40 @@ SaveChanges()->SaveChanges(bool acceptAllChangesOnSuccess)
             .ConfigureAppConfiguration(cfg=> {
                 cfg.AddJsonFile("configuration.json", optional: false, reloadOnChange: true);
             });
-3、添加配置文件https://www.cnblogs.com/yotsuki/p/7928095.html（设置始终复制）
+3、添加配置文件
+  "ReRoutes": [
+    {
+      "DownstreamPathTemplate": "/api/{url}", //下游请求地址模板
+      "DownstreamScheme": "http", //请求协议，目前应该是支持http和https
+      "DownstreamHostAndPort": [
+        {
+          "Host": "localhost",
+          "Port": 5726
+        }
+      ],
+      "UpstreamPathTemplate": "/T5726/{URL}", //请求路径模板
+      "UpstreamHttpMethod": [ //请求方法数组
+        "Get",
+        "Post"
+      ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/{url}", //下游请求地址模板 //下游真实地址
+      "DownstreamScheme": "http", //请求协议，目前应该是支持http和https
+      "DownstreamHostAndPort": [
+        {
+          "Host": "localhost",
+          "Port": 5726
+        }
+      ],
+      "UpstreamPathTemplate": "/T5726/{URL}", //请求路径模板 //上游调用地址
+      "UpstreamHttpMethod": [ //请求方法数组
+        "Get",
+        "Post"
+      ]
+    }
+  ]
+<a href="https://www.cnblogs.com/yotsuki/p/7928095.html">https://www.cnblogs.com/yotsuki/p/7928095.html</a>（设置始终复制）
 4、设置StartUp配置
   public void ConfigureServices(IServiceCollection services)
         {
