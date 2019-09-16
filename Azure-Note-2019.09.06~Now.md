@@ -4,6 +4,7 @@ cd d:
 d:
 cd D:\Repos\FestivalGifts\bin\Debug\netcoreapp2.1
 dotnet FestivalGifts.dll --urls="http://*:44352" --ip="192.168.0.107" --port="44352" --weight=6
+或者在地址栏输入cmd，或者shit+邮件打开powershell
 ````
 ###### 注意congfig：不能根据配置调整环境（默认为production），需将connectionString等配置参数写进appsettings.json
 ###### 遇到的问题：未经处理的异常：System.Net.Sockets.SocketException: 以一种访问权限不允许的方式做了一个访问套接字的尝试
@@ -201,7 +202,7 @@ SaveChanges()->SaveChanges(bool acceptAllChangesOnSuccess)
     {
       "DownstreamPathTemplate": "/api/{url}", //下游请求地址模板 //下游真实地址
       "DownstreamScheme": "http", //请求协议，目前应该是支持http和https
-      "DownstreamHostAndPort": [
+      "DownstreamHostAndPorts": [
         {
           "Host": "localhost",
           "Port": 5726
@@ -238,4 +239,10 @@ SaveChanges()->SaveChanges(bool acceptAllChangesOnSuccess)
             //app.UseHttpsRedirection();
             //app.UseMvc();
         }
+5、启动
+dotnet OcelotGetway.dll --urls="http://*:9527" --ip="192.168.0.107" --port="9527" 
+6、调用 
+http://localhost:9527/T5726/bill/test
+调用失败原因（上下参数{Url}区分大小写）
 ````
+#### Host映射端口文件
