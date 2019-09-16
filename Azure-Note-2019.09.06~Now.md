@@ -166,3 +166,5 @@ Main:
             }
         }
 ````
+#### EF Core SaveChanges(bool acceptAllChangesOnSuccess)
+`true=>在保存到基础数据库之前发现对实体实例的任何更改`
