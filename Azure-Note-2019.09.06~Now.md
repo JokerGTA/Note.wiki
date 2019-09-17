@@ -106,7 +106,7 @@ Main:
                     KeyValuePair<AgentService, int> keyValuePair = new KeyValuePair<AgentService, int>(s, weight);
                     return keyValuePair;
                 });
-
+                // select=>对比list.ForEach 参数为带有返回值的方法或委托
                 List<AgentService> servicesList = new List<AgentService>();
                 foreach (var item in serviceWeight)
                 {
