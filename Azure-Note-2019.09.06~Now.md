@@ -267,5 +267,7 @@ http://localhost:9527/T5726/bill/test
 Nuget安装Ocelot.provider.consul
 ````
 #### Host映射端口文件
+位置：C:\Windows\System32\drivers\etc\HOSTS
+Example: 180.76.76.76 www.baidu.com
 1、设置Consul域名或端口
 2、设置Consul调用策略
