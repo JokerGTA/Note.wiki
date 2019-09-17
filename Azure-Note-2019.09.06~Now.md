@@ -271,3 +271,7 @@ Nuget安装Ocelot.provider.consul
 Example: 180.76.76.76 www.baidu.com
 1、设置Consul域名或端口
 2、设置Consul调用策略
+#### OAuth2.0 -- 鉴权协议，给予token
+#### OpenID jwt
+#### IdentityServer4
+是实现了OAuth2.0和OpenId规范的一套框架
