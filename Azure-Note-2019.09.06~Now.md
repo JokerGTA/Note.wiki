@@ -293,8 +293,107 @@ WCF提供了企业级别的高级别的安全等级，它使用了WS-I标准来�
 https://www.cnblogs.com/herizai/p/7144384.html  
 https://blog.csdn.net/maydayAsh/article/details/88306241  
 https://www.cnblogs.com/bad-man/p/7746550.html  
-
+#### MVC与WebApi
+https://www.cnblogs.com/cjm123/p/8067109.html
 #### OAuth2.0 -- 鉴权协议，给予token
 #### OpenID jwt
 #### IdentityServer4
-是实现了OAuth2.0和OpenId规范的一套框架
+是实现了OAuth2.0和OpenId规范的一套框架  
+````
+1、安装IdentityServer4
+2、配置
+  public void ConfigureServices(IServiceCollection services)
+        {
+            InMemoryConfiguration.Configuration = this.Configuration;
+            services.AddIdentityServer()
+                .AddDeveloperSigningCredential() // 临时证书 AddSigningCredential正式证书 
+                .AddTestUsers(InMemoryConfiguration.GetUsers().ToList()) // 用户
+                .AddInMemoryClients(InMemoryConfiguration.GetClient()) // 客户端
+                .AddInMemoryApiResources(InMemoryConfiguration.GetApiResource()); // 接口
+        }
+
+        // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
+        public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+        {
+            if (env.IsDevelopment())
+            {
+                app.UseDeveloperExceptionPage();
+            }
+            else
+            {
+                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+                app.UseHsts();
+            }
+            app.UseIdentityServer();
+            //app.UseHttpsRedirection();
+            //app.UseMvc();
+        }
+
+        public class InMemoryConfiguration
+        {
+            public static IConfiguration Configuration { get; set; }
+
+            public static IEnumerable<ApiResource> GetApiResource()
+            {
+                return new[] {
+                    new ApiResource("clientservice","CAS Client Service"),
+                     new ApiResource("productservice","CAS Product Service"),
+                      new ApiResource("agentservice","CAS Agent Service")
+                };
+
+            }
+
+            public static IEnumerable<Client> GetClient()
+            {
+                return new[]
+                {
+                    new Client{
+                        ClientId = "client.api.service",
+                        ClientSecrets = new []{new Secret("clientsecret".Sha256()) },
+                       AllowedGrantTypes = new[]{GrantType.ClientCredentials,GrantType.ResourceOwnerPassword} ,
+                       AllowedScopes = new[]{"clientservice" }
+                    },
+                    new Client{
+                        ClientId = "product.api.service",
+                        ClientSecrets = new []{new Secret("productsecret".Sha256()) },
+                       AllowedGrantTypes = new[]{GrantType.ClientCredentials,GrantType.ResourceOwnerPassword} ,
+                       AllowedScopes = new[]{"clientservice" , "productservice" }
+                    },
+                     new Client{
+                        ClientId = "agent.api.service",
+                        ClientSecrets = new []{new Secret("agentsecret".Sha256()) },
+                       AllowedGrantTypes = new[]{GrantType.ClientCredentials,GrantType.ResourceOwnerPassword} ,
+                       AllowedScopes = new[]{"clientservice" , "productservice" , "agentservice" }
+                    }
+                };
+            }
+
+            public static IEnumerable<TestUser> GetUsers()
+            {
+                return new[]
+                {
+                    new TestUser
+                    {
+                        SubjectId="10001",
+                        Username="470733450@qq.com",
+                        Password = "470733450"
+                    },
+                    new TestUser
+                    {
+                        SubjectId="10002",
+                        Username="470733450@qq.com",
+                        Password = "470733450"
+                    },
+                      new TestUser
+                    {
+                        SubjectId="10003",
+                        Username="470733450@qq.com",
+                        Password = "470733450"
+                    }
+                };
+            }
+        }
+3、localhost:12333/.well-known/openId-configuration
+4、post: http://localhost:12333/connect/token
+5、QuickstartUI
+````
