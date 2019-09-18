@@ -396,4 +396,6 @@ https://www.cnblogs.com/cjm123/p/8067109.html
 3、localhost:12333/.well-known/openId-configuration
 4、post: http://localhost:12333/connect/token
 5、QuickstartUI
+6、公钥解密验证正确性，请求认证服务校验有效性
+7、memory or nosql
 ````
