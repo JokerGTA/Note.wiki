@@ -290,6 +290,10 @@ RESTful服务（例如Web API）的特点是简单、轻量级、支持HTTP请�
 
 安全  
 WCF提供了企业级别的高级别的安全等级，它使用了WS-I标准来提供安全服务。Web API使用了Web标准的安全措施，例如基本验证、token验证和更复杂的OAuth，Web API显得更加灵活。如果你需要验证外部服务例如谷歌、facebook等，那么使用SOAP。
+https://www.cnblogs.com/herizai/p/7144384.html  
+https://blog.csdn.net/maydayAsh/article/details/88306241  
+https://www.cnblogs.com/bad-man/p/7746550.html  
+
 #### OAuth2.0 -- 鉴权协议，给予token
 #### OpenID jwt
 #### IdentityServer4
