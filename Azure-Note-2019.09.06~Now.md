@@ -271,6 +271,25 @@ Nuget安装Ocelot.provider.consul
 Example: 180.76.76.76 www.baidu.com
 1、设置Consul域名或端口
 2、设置Consul调用策略
+#### WCF与WebApi
+SOAP  
+SOAP(Simple Object Access Protocol)是微软所提出的用于创建在因特网上传输的结构化格式数据或消息的协议。SOAP是使用WCF和XML格式的主要   基础。Web Service构建用于提供有关服务数据信息的WSDL(Web Services Description Language)文件。WSDL文件用于客户端理解服务中可用的方 
+法。  
+
+REST  
+REST(Representational State Transfer)并非是像SOAP那样的协议。它是用来构建Web Services的一种架构设计模式。Web API使用这种模式来构建Web服务。从根本上讲，Web API是一种给客户端暴露服务终结点的资源驱动型架构。Web API支持完整的REST风格，它使用GET, PUT, POST, DELETE与客户端进行通讯。  
+
+交互性  
+RESTful服务（例如Web API）的特点是简单、轻量级、支持HTTP请求，而且易于客户端获取。它不像SOAP那样，需要客户端理解WSDL来实现服务。WSDL使用额外的配置和要求附加逻辑，这样可能对于很多设备例如手机、智能电视、平板电脑等就不是那么的便利。正是因为WCF支持多种协议，所以它能够被众多使用不同协议（HTTP、TCP、MSMQ等）的客户端消费。  
+
+配置管理  
+相对于Web API，客户端需要使用更多的配置来获取WCF的服务。WCF使用了更多的配置项（例如终结点、行为等）来暴露服务。但是Web API有更多规范来为客户端定制服务。
+
+速度  
+由于RESTful服务使用HTTP协议和HTTP的请求/响应较SOAP轻巧，因此如果你打算为低流量设备或手机端构建服务，Web API会是最佳之选。相较于SOAP，HTTP的请求/响应可读性更高，因为SOAP包含了header、body等更为复杂的元素。
+
+安全  
+WCF提供了企业级别的高级别的安全等级，它使用了WS-I标准来提供安全服务。Web API使用了Web标准的安全措施，例如基本验证、token验证和更复杂的OAuth，Web API显得更加灵活。如果你需要验证外部服务例如谷歌、facebook等，那么使用SOAP。
 #### OAuth2.0 -- 鉴权协议，给予token
 #### OpenID jwt
 #### IdentityServer4
