@@ -398,5 +398,6 @@ https://www.cnblogs.com/cjm123/p/8067109.html
 5、QuickstartUI
 6、公钥解密验证正确性，请求认证服务校验有效性
 7、memory or nosql
-8、详细文档：https://www.cnblogs.com/edisonchou/p/identityserver4_foundation_and_quickstart_02.html
+8、详细文档：https://www.cnblogs.com/edisonchou/p/identityserver4_foundation_and_quickstart_02.html  
+https://www.cnblogs.com/stulzq/p/8726002.html
 ````
