@@ -3,3 +3,6 @@
 #### Shit+delete 删除整行
 #### ctrl+delete 删除光标之间
 #### ctrl+backspace 删除光标之后
+#### list.Contains(N)>list.Exists(i => i == N)>list.Any(i => i == N)
+
+
