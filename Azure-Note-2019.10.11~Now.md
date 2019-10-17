@@ -1,0 +1,43 @@
+#### 去除Json Key 引号
+````
+//string pattern = "\"(\\w+)\"(\\s*:\\s*)";
+//string replacement = "$1$2";
+//System.Text.RegularExpressions.Regex rgx = new System.Text.RegularExpressions.Regex(pattern);
+//jsonCategory = rgx.Replace(jsonCategory, replacement);
+````
+#### 延迟任务，后台线程
+https://www.cnblogs.com/51net/archive/2012/02/26/2390455.html
+````
+/// <sunmary>
+///线程挂起测试
+/// </ sunmary>
+, /// <returns></ returns>
+[HttpGet ("TaskCall") ]
+public async Task<IActionResult> TaskCallTest ()
+var logger = LogManager . GetCur rentClassLogger() ;
+logger. Info($"线程挂起测试开始_”+ DateTime . Now . ToLongTimeString()) ;
+Thread workThread = new Thread (new Threadstart (TaskCal1)) ;
+workThread. IsBackground = true ;
+workThread. Start () ;
+logger . Info($"主线程返回数据”+ DateTime . Now . ToLongTimeString()) ;
+return 0k("我走一步先!") ;
+/// <sumnary>
+///线程方法
+/// </ sunnary>
+/// <returns></ returns>
+[NonAction]
+private static void TaskCall ()
+var logger = LogManager . GetCur rentClassLogger() ;
+logger . Info($"进入线程等待”+ DateTime . Now . ToLongTimeString()) ;
+Thread.sleep (10000) ;
+logger . Info($"线程等待结束，执行业务操作”+ DateTime . Now . ToLongTimeString()) ;
+
+````
+#### JsonConvert映射及校验特性
+````
+[JsonProperty("commodityCode")] // 映射字段名称
+[JsonRequired] //=> 要求存在此成员且有个不为Null的值
+[Display(Name = "商品编号")]
+[Required(ErrorMessage = "{0}不能为空")]
+public string FYOCode { get; set; }
+````
