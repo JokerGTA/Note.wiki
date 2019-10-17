@@ -41,3 +41,10 @@ logger . Info($"线程等待结束，执行业务操作”+ DateTime . Now . ToL
 [Required(ErrorMessage = "{0}不能为空")]
 public string FYOCode { get; set; }
 ````
+
+#### InverseProperty特性
+
+````
+当两个实体之间不止一种关系的时候，可以使用InverseProperty特性
+````
+https://blog.csdn.net/li123128/article/details/89151731
