@@ -45,6 +45,6 @@ public string FYOCode { get; set; }
 #### InverseProperty特性
 
 ````
-当两个实体之间不止一种关系的时候，可以使用InverseProperty特性
+当两个实体之间不止一种关系的时候，可以使用InverseProperty,反转属性
 ````
 https://blog.csdn.net/li123128/article/details/89151731
