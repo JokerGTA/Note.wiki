@@ -75,3 +75,29 @@ https://blog.csdn.net/li123128/article/details/89151731
             }
         }
 ````
+#### 队列遍历类目
+````
+       public CategoryJsonModel GetParentNode(CategoryJsonModel input, string parentCode)
+        {
+            Queue<CategoryJsonModel> queueParentCode = new Queue<CategoryJsonModel>();
+            CategoryJsonModel data = new CategoryJsonModel();
+            queueParentCode.Enqueue(input);
+            while (queueParentCode.Count > 0)
+            {
+                var cache = queueParentCode.Dequeue();
+                data = cache.Children.Where(m => m.Code == parentCode).FirstOrDefault();
+                if (data == null && cache.Children.Count > 0)
+                {
+                    foreach (var i in cache.Children)
+                    {
+                        queueParentCode.Enqueue(i);
+                    }
+                }
+                else
+                {
+                    return data;
+                }
+            }
+            return data;            
+        }
+````
