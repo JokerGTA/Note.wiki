@@ -48,3 +48,30 @@ public string FYOCode { get; set; }
 当两个实体之间不止一种关系的时候，可以使用InverseProperty,反转属性
 ````
 https://blog.csdn.net/li123128/article/details/89151731
+#### 递归类目
+````
+  public CategoryJsonModel GetChildrenNode(CategoryJsonModel input, string parentCode)
+        {
+            if (input.Children != null)
+            {
+                var data = input.Children.Where(m => m.Code == parentCode).FirstOrDefault();
+                if (data == null)
+                {
+                    foreach (var item in input.Children)
+                    {
+                        if (GetChildrenNode(item, parentCode) != null)
+                            return GetChildrenNode(item, parentCode);
+                    }
+                    return null;
+                }
+                else
+                {
+                    return data;
+                }
+            }
+            else
+            {
+                return null;
+            }
+        }
+````
