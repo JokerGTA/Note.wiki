@@ -101,3 +101,4 @@ https://blog.csdn.net/li123128/article/details/89151731
             return data;            
         }
 ````
+#### 设置razor自动编译
