@@ -102,3 +102,8 @@ https://blog.csdn.net/li123128/article/details/89151731
         }
 ````
 #### 设置razor自动编译
+````
+  services.AddMvc().AddJsonOptions(option=> {
+                option.SerializerSettings.DateFormatString = "yyyy-MM-dd";
+            }).SetCompatibilityVersion(CompatibilityVersion.Version_2_1).AddRazorOptions(option=>option.AllowRecompilingViewsOnFileChange=true);
+````
