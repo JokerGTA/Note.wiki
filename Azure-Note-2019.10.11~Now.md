@@ -109,3 +109,14 @@ https://blog.csdn.net/li123128/article/details/89151731
 ````
 
 #### 枚举器
+````
+数组可以按需提供一个叫做枚举器（enumerator）的对象，枚举器可以依次返回请求的数组中的元素，枚举器知道项的次序并且跟踪它在序列中的位置。依次返回请求的当前项。
+对于有枚举器的类型而言，必须有一个方法来获取它这个类型。获取一个对象枚举器的方法是调用对象的GetEnumrator方法，实现GetEnumrator方法的类型叫做可枚举类型。那么数组就是可枚举类型。
+var enumerator = customerNames.Select(m => m.Key).GetEnumerator();
+while (enumerator.MoveNext()) // .MoveNext是把枚举器位置前进到集合中下一项的方法 如果返回的位置是有效的，方法返回true否则为false。枚举器的原始位置在序列中的第一项之前，因此MoveNext必须在第一次使用Current之前调用。
+{
+   Console.Write(enumerator.Current); // .Current是返回序列中当前位置项的属性。
+}
+enumerator.Reset(); //.Reset是把位置重置为原始状态的方法
+````
+https://www.cnblogs.com/cxq0017/p/5844096.html
