@@ -192,3 +192,11 @@ where true and ...or... or跟在and后面起作用
             return input;
         }
 ````
+#### Select() && SelectMany()
+`
+Select()  返回一个与源集合具有相同元素数目的集合。
+`
+`
+SelectMany()官方解释为将序列的每个元素投影到 IEnumerable<TResult> 并将结果序列合并为一个序列
+`
+https://blog.csdn.net/xuchen_wang/article/details/91824945
