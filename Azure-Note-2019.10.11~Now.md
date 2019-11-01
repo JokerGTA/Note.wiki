@@ -175,3 +175,20 @@ where false or...and... and跟在or后面起作用
 where false and...or... and不起作用
 where true and ...or... or跟在and后面起作用
 ````
+#### IEnumerable拼接属性
+````
+       /// <summary>
+        /// 获取商品属性
+        /// </summary>
+        /// <param name="input"></param>
+        /// <returns></returns>
+        public static string GetProductAttribute(string input)
+        {
+            if (IsJson(input))
+            {
+                var Attribute = JsonConvert.DeserializeObject<List<JsonAttribute>>(input).ToDictionary(m => m.key, m => m.value);
+                return string.Join('、', Attribute.Select(k => $"{k.Key}:{k.Value}"));
+            }
+            return input;
+        }
+````
