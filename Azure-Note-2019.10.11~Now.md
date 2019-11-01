@@ -152,7 +152,7 @@ https://www.cnblogs.com/cxq0017/p/5844096.html
            Expression<Func<T, bool>> expression2)
         {
             var invokedExpression = Expression.Invoke(expression2, expression1.Parameters
-                    .Cast<Expression>());
+                    .Cast<Expression>());  // 指定表达式所用参数
 
             return Expression.Lambda<Func<T, bool>>(Expression.Or(expression1.Body, invokedExpression),
             expression1.Parameters);
