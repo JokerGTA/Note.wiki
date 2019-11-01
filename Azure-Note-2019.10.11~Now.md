@@ -120,3 +120,58 @@ while (enumerator.MoveNext()) // .MoveNext是把枚举器位置前进到集合�
 enumerator.Reset(); //.Reset是把位置重置为原始状态的方法
 ````
 https://www.cnblogs.com/cxq0017/p/5844096.html
+#### Expression And Or
+````
+ var predicate = PredicateExtensions.False<v_ProductAll>();
+            var query = _repository.Where(u => 1 == 1);
+
+            // 过滤价格区间
+            if (input.RangeComb != null && input.RangeComb.Count() > 0)
+            {
+                foreach (var item in input.RangeComb)
+                {
+                    predicate = predicate.Or(p => ((item.MinFYUPrice == null) || p.FYUPrice >= item.MinFYUPrice)
+                       && ((item.MaxFYUPrice == null) || p.FYUPrice < item.MaxFYUPrice)); 
+                }
+                query = query.Where(predicate);
+            }
+ public static class PredicateExtensions
+    {
+        /// <summary>
+        /// 机关函数应用True时：单个AND有效，多个AND有效；单个OR无效，多个OR无效；混应时写在AND后的OR有效。即，设置为True时所有or语句应该放在and语句之后，否则无效
+        /// </summary>
+        public static Expression<Func<T, bool>> True<T>() { return f => true; }
+
+        /// <summary>
+        /// 机关函数应用False时：单个AND无效，多个AND无效；单个OR有效，多个OR有效；混应时写在OR后面的AND有效。 即，设置为False时所有or语句应该放在and语句之前，否则无效
+        /// 设置为False，所有and条件都应该放在or之后，如where (type=1 or type=14) and status==0   
+        /// </summary>
+        public static Expression<Func<T, bool>> False<T>() { return f => false; }
+
+        public static Expression<Func<T, bool>> Or<T>(this Expression<Func<T, bool>> expression1,
+           Expression<Func<T, bool>> expression2)
+        {
+            var invokedExpression = Expression.Invoke(expression2, expression1.Parameters
+                    .Cast<Expression>());
+
+            return Expression.Lambda<Func<T, bool>>(Expression.Or(expression1.Body, invokedExpression),
+            expression1.Parameters);
+        }
+
+        public static Expression<Func<T, bool>> And<T>(this Expression<Func<T, bool>> expression1,
+              Expression<Func<T, bool>> expression2)
+        {
+            var invokedExpression = Expression.Invoke(expression2, expression1.Parameters
+                 .Cast<Expression>());
+
+            return Expression.Lambda<Func<T, bool>>(Expression.And(expression1.Body,
+                   invokedExpression), expression1.Parameters);
+        }
+    }
+
+原理就是拼装表达式目录树时，通过在where后面加True或False再拼装其他条件 以此控制生成的sql的查询逻辑
+Where true or....and... 查询到所有，查询条件没起作用
+where false or...and... and跟在or后面起作用
+where false and...or... and不起作用
+where true and ...or... or跟在and后面起作用
+````
