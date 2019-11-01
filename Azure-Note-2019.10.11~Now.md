@@ -20,7 +20,7 @@ Thread workThread = new Thread (new Threadstart (TaskCal1)) ;
 workThread. IsBackground = true ;
 workThread. Start () ;
 logger . Info($"主线程返回数据”+ DateTime . Now . ToLongTimeString()) ;
-return 0k("我走一步先!") ;
+return 0k("子线程继续执行") ;
 /// <sumnary>
 ///线程方法
 /// </ sunnary>
