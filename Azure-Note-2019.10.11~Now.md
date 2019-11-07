@@ -200,3 +200,28 @@ Select()  返回一个与源集合具有相同元素数目的集合。
 SelectMany()官方解释为将序列的每个元素投影到 IEnumerable<TResult> 并将结果序列合并为一个序列
 `
 https://blog.csdn.net/xuchen_wang/article/details/91824945
+#### .NET Core分布式事件总线 CAP
+ 1),自动提交事务时，PublishAsync应放在最后面  
+ 2),PublishAsync<T>(string name,T object, string callBackName)中的callBackName是一个回调，当失败重试超过重试限制次数（默认50次：FailedRetryCount）时，  
+    会触发此回调函数  
+    回调函数委托签名：FailCallBack(DotNetCore.CAP.Models.MessageType messageType,string messageName,string messageContent)      
+ 3),框架无法做到100%确保消息只执行一次，所以在一些关键场景消息端在方法实现的过程中自己注意业务去重      
+ 4),一个订阅方法可以订阅多个Topic，但多个方法订阅了相同的topic+group时，只会有一个订阅方法消费到同一条消息      
+ 5),支持内存消息队列(2.5版本)，需要引入DotNetCore.CAP.InMemoryStorage，并UseInMemoryStorage，此模式用于开发环境下没有Kafka或者RabbitMQ时，可以使用内存队列来模拟      
+ 6),开启.AddDbContext<AppDbContext>()用于支持EF时，无需再配置UseSqlServer或者UseMySql      
+ 7),支持Cap版本隔离(2.4版本)，通过本地数据表的Version字段进行版本隔离      
+ 8),Cap会自动创建"Published", "Received"两个本地数据库表      
+ 9),如果多个微服务使用同一个数据库实例，可以通过指定Schema（SqlServer）或者TableNamePrefix（MySql）来隔离不同的微服务之间的本地消息记录     
+ 10),StatusName为Failed会不断进行重试，直到达到重试上线      
+ 11),Successed的消息会在根据该消息的ExpiresAt时间进行清理（默认24小时），每1小时执行一次清理任务；Failed失败的信息会在15天后过期并进行清理      
+ 12),SqlServer2008版本的数据库需要在UseSqlServer()的配置方法中调用UseSqlServer2008()，因为Cap的UseDashboard在SqlServer2012+版本上使用了新的语法Format内置函数      
+ 13),Cap中Kafka订阅者是IConsumer<Null, string>，如果你要使用.NET Framework向Cap的订阅者推消息，需要注意是<Null,string>      
+ 14),回调函数，PublishAsync/Publish中的callbackName参数是一个回调，这是一个topic的值，你可以在服务端订阅这个topic用于处理客户端消费完信息后的回调，注意，如果callbackName不为空，那么这个客户端的订阅方法必须有返回值，返回值将传参回调回去，详细参考【回调函数】      
+ 15),Cap文档http://cap.dotnetcore.xyz/user-guide-cn/getting-started/      
+ 16),Cap GitHub https://github.com/dotnetcore/CAP      
+ 17),Cap作者博文https://www.cnblogs.com/savorboard/  
+https://www.cnblogs.com/cmliu/p/11767343.html
+#### img显示base64图片
+`
+ <img src="data:images/gif;base64,@Model.PictureUrls" id="Img" style="width:130px; height:130px">
+`
