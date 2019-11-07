@@ -202,13 +202,16 @@ SelectMany()官方解释为将序列的每个元素投影到 IEnumerable<TResult
 https://blog.csdn.net/xuchen_wang/article/details/91824945
 #### .NET Core分布式事件总线 CAP
 
-**Published**=> Scheduled:发布者执行完publish，但是方法体还未执行完  
-                Success：发布者执行完方法体  
-**Received**=>  Scheduled:订阅者进入方法体，但为执行完  
-                Success：订阅者执行完方法体、未进入方法体（待确认）  
-                Fail：订阅者方法体内部出现异常，且超出重试次数  
-**CallBack**=>  Success:订阅者消费完事件后，自动在Published拆入一条发布者的回调topic记录，状态为Success  
-                Scheduled:订阅者消费完事件后，自动在Received拆入一条发布者的回调topic记录，状态为Scheduled  
+**Published**=>  
+Scheduled:发布者执行完publish，但是方法体还未执行完  
+Success：发布者执行完方法体  
+**Received**=>  
+Scheduled:订阅者进入方法体，但为执行完  
+Success：订阅者执行完方法体、未进入方法体（待确认）  
+Fail：订阅者方法体内部出现异常，且超出重试次数  
+**CallBack**=>  
+Success:订阅者消费完事件后，自动在Published拆入一条发布者的回调topic记录，状态为Success  
+Scheduled:订阅者消费完事件后，自动在Received拆入一条发布者的回调topic记录，状态为Scheduled  
 
  1),自动提交事务时，PublishAsync应放在最后面  
  2),PublishAsync<T>(string name,T object, string callBackName)中的callBackName是一个回调，当失败重试超过重试限制次数（默认50次：FailedRetryCount）时，  
