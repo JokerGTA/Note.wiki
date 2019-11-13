@@ -7,6 +7,7 @@ dotnet FestivalGifts.dll --urls="http://*:44352" --ip="192.168.0.107" --port="44
 或者在地址栏输入cmd，或者shit+右键打开powershell
 ````
 ###### 注意congfig：不能根据配置调整环境（默认为production），需将connectionString等配置参数写进appsettings.json
+###### 若发生除Home页外都报404的情况，则用dotnet run --project PointsMall.csproj --urls="https://*:44352"指令
 ###### 遇到的问题：未经处理的异常：System.Net.Sockets.SocketException: 以一种访问权限不允许的方式做了一个访问套接字的尝试
 ###### 原因&解决：端口冲突
 ###### 支持命令行参数：
