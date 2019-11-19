@@ -254,3 +254,14 @@ https://www.cnblogs.com/cmliu/p/11767343.html
 `
  <img src="data:images/gif;base64,@Model.PictureUrls" id="Img" style="width:130px; height:130px">
 `
+#### 获取文件哈希值
+````
+private string GetHash(IFormFile file)
+{
+    var hash = SHA1.Create();
+    var stream = file.OpenReadStream();
+    byte[] hashByte = hash.ComputeHash(stream);
+    stream.Close();
+    return BitConverter.ToString(hashByte).Replace("-", "").ToLower();
+}
+````
