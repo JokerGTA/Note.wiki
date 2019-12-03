@@ -250,3 +250,5 @@ app.UseAuthentication(); //在usingMVC()或route之前
 ````
 ###### 令牌刷新
 https://www.cnblogs.com/CreateMyself/p/11273732.html
+###### 优缺点
+https://www.cnblogs.com/yuanrw/p/10089796.html
