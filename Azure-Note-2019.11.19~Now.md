@@ -168,3 +168,85 @@ ps:静态字段初始值设定项在第一次使用该类的静态字段之前�
 ````
 https://www.cnblogs.com/xinaixia/p/4554280.html  
 https://www.cnblogs.com/arxive/p/5869627.html
+
+#### JWT
+###### JWT(json web token)基于开放标准（RFC 7519)，是一种无状态的分布式的身份验证方式，主要用于在网络应用环境间安全地传递声明。它是基于JSON的，所以它也像json一样可以在.Net、JAVA、JavaScript,、PHP等多种语言使用。
+##### 为什么要使用JWT？
+###### 传统的Web应用一般采用Cookies+Session来进行认证。但对于目前越来越多的App、小程序等应用来说，它们对应的服务端一般都是RestFul 类型的无状态的API，再采用这样的的认证方式就不是很方便了。而JWT这种无状态的分布式的身份验证方式恰好符合这样的需求。
+###### StartUp配置：
+````
+ services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+               .AddJwtBearer(options =>
+               {
+                   options.TokenValidationParameters = new TokenValidationParameters
+                   {
+                       ValidateIssuer = true,
+                       ValidateAudience = true,
+                       ValidateLifetime = true,
+                       ValidateIssuerSigningKey = true,
+                       ValidAudience = "FestivalGifts",
+                       ValidIssuer = "FestivalGifts",
+                       IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("12138121381213812138")),
+                       ClockSkew = TimeSpan.FromSeconds(30)
+                   };
+                   options.Events = new JwtBearerEvents
+                   {
+                       OnAuthenticationFailed = context =>
+                       {
+                           if (context.Exception.GetType() == typeof(SecurityTokenExpiredException))
+                           {
+                               context.Response.Headers.Add("act", "expired"); // 通知客户端是否为过期令牌
+                           }
+                           return Task.CompletedTask;
+                       }
+                   };
+               });
+
+app.UseAuthentication(); //在usingMVC()或route之前
+
+````
+###### 生成令牌类及方法
+````
+ public static class JwtHelper
+    {
+        public static string WriteToken(Dictionary<string, string> claimDict, DateTime exp)
+        {
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("12138121381213812138"));
+            var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+            var token = new JwtSecurityToken(
+                issuer: "FestivalGifts",
+                audience: "FestivalGifts",
+                claims: claimDict.Select(x => new Claim(x.Key, x.Value)),
+                expires: exp,
+                signingCredentials: creds);
+            var jwt = new JwtSecurityTokenHandler().WriteToken(token);
+            return jwt;
+        }
+    }
+````
+###### 发放访问令牌
+````
+   [HttpGet]
+        public void Test()
+        {
+            var dict = new Dictionary<string, string>();
+            dict.Add("userKey", "晴天");
+            var jwt = JwtHelper.WriteToken(dict, DateTime.Now.AddMinutes(3));
+            HttpContext.Response.Cookies.Append("FGCookies", jwt, new CookieOptions
+            {
+                Expires = DateTime.Now.AddMinutes(10)
+            });
+        }
+````
+###### 验证令牌  [Authorize]
+###### 从令牌中获取用户信息
+````
+ public void OnAuthorization(AuthorizationFilterContext context)
+        {
+
+            var fgCookies = context.HttpContext.Request.Headers["Authorization"];
+            var userInfo = new JwtSecurityTokenHandler().ReadJwtToken(fgCookies.ToString().Replace("Bearer ",""));
+}
+````
+###### 令牌刷新
+https://www.cnblogs.com/CreateMyself/p/11273732.html
