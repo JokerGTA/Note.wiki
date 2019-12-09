@@ -1,0 +1,36 @@
+#### 通过导航属性延迟联查
+###### 声明：将导航属性设置为IQueryable类型，使其允许延迟加载
+````
+  /// <summary>
+        /// 订单关联表
+        /// </summary>
+        [NotMapped]
+        public virtual IQueryable<Coupon> ICoupons { get; set; }
+        [NotMapped]
+        public Func<int, IQueryable<Coupon>, bool> BackNumLamda
+        {
+            get
+            {
+                return (m, n) => m - (n == null ? 0 : n.Count(u => u.State == EnumCouponState.已领取.ToString())) > 0;
+            }
+        }
+
+        [NotMapped]
+        public Func<int, ICollection<Coupon>, int> aa
+        {
+            get
+            {
+
+                ParameterExpression p1 = Expression.Parameter(typeof(int), "x");
+                ParameterExpression p2 = Expression.Parameter(typeof(ICollection<Coupon>), "y");
+                Expression e2 = Expression.Subtract(p1, p2);
+                LambdaExpression l2 = Expression.Lambda(e2, new ParameterExpression[] { p1, p2 });
+                Delegate d2 = l2.Compile();
+                Func<int, ICollection<Coupon>, int> f2 = (Func<int, ICollection<Coupon>, int>)d2;
+                return f2;
+            }
+        }
+````
+###### 调用
+`  var query = _context.Services.Where(r => r.ContractId == contractId 
+            && r.BackNumLamda(r.PackageQuantity,r.ICoupons));`
