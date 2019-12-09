@@ -28,6 +28,12 @@
                 Delegate d2 = l2.Compile();
                 Func<int, ICollection<Coupon>, int> f2 = (Func<int, ICollection<Coupon>, int>)d2;
                 return f2;
+
+                //Expression expRes = null;
+            //var m_Parameter = Expression.Parameter(typeof(Service), "x");
+            //MemberExpression member = Expression.PropertyOrField(m_Parameter, "ContractId");
+            //expRes = Expression.Equal(member, Expression.Constant(contractId, typeof(int)));
+            //Expression<Func<Service,int, bool>> l2 = Expression.Lambda<Func<Service,int, bool>>(expRes, new ParameterExpression[] { m_Parameter });
             }
         }
 ````
