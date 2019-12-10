@@ -168,6 +168,8 @@ ps:静态字段初始值设定项在第一次使用该类的静态字段之前�
 ````
 https://www.cnblogs.com/xinaixia/p/4554280.html  
 https://www.cnblogs.com/arxive/p/5869627.html
+https://www.cnblogs.com/xinaixia/p/5768148.html
+https://www.iteye.com/blog/willzh-305583
 
 #### JWT
 ###### JWT(json web token)基于开放标准（RFC 7519)，是一种无状态的分布式的身份验证方式，主要用于在网络应用环境间安全地传递声明。它是基于JSON的，所以它也像json一样可以在.Net、JAVA、JavaScript,、PHP等多种语言使用。
