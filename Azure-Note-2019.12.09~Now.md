@@ -58,8 +58,10 @@
                     try {
                         var val = db.HashValues(key)[0].ToString(); //stringGet(key)异常是因为value格式有可能不是string需要使用对应类型方法取出value
                         Debug.Write($"key: {key}, value: {val}");
+                       // var a = db.KeyExists("FestivalGiftsdev_Package1_1_6");
+                        var isHasKey = db.KeyExists(key);
                         db.KeyDelete(key);
-                        var a = db.KeyExists("FestivalGiftsdev_Package1_1_6");
+                       
                     }
                     catch (Exception ex)
                     {
