@@ -40,3 +40,31 @@
 ###### 调用
 `  var query = _context.Services.Where(r => r.ContractId == contractId 
             && r.BackNumLamda(r.PackageQuantity,r.ICoupons));`
+
+#### Redis模糊匹配Key
+````
+            var conn =  ConnectionMultiplexer.Connect("redis.dev.fairhr.com:6379,password=HelloWorld2004");
+            
+            var db = conn.GetDatabase(60);          
+            //遍历集群内服务器
+            foreach (var endPoint in conn.GetEndPoints())
+            {
+                //获取指定服务器
+                var server = conn.GetServer(endPoint);
+                //在指定服务器上使用 keys 或者 scan 命令来遍历key
+                foreach (var key in server.Keys(60, $"FestivalGiftsdev_{nameof(Package)}{Package.Id}*"))//key前面有可能会添加实例名称，可用*查询全部keys
+                {
+                    //获取key对于的值
+                    try {
+                        var val = db.HashValues(key)[0].ToString(); //stringGet(key)异常是因为value格式有可能不是string需要使用对应类型方法取出value
+                        Debug.Write($"key: {key}, value: {val}");
+                        db.KeyDelete(key);
+                        var a = db.KeyExists("FestivalGiftsdev_Package1_1_6");
+                    }
+                    catch (Exception ex)
+                    {
+                    }
+                }
+            }
+````
+
