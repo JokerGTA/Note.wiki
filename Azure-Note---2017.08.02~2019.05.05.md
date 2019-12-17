@@ -1,3 +1,19 @@
+#### string、String、stringBuilder、==、compare、compareTo、Equals
+###### string类是C#中的类，string类型是.NET Framework 中String的别名。
+###### string类型其实是一个数组，我们可以使用 []，来找到一个字符串中的某个字符，比如：string str="abcdef"; str[1]就是b,注意str[1]是Char类型的字符。
+###### string类型有个重要的特性：就是不可变性，因为string是引用类型，我们定义一个string类型的时候，定义的值就是堆内存中的某个存储的值的地址，虽然我们可以改变string的值，但是它此时在堆内存中的引用已经变了。
+###### 这也是为什么我们会使用StringBuilder类的原因，因为当我们改变string类型定义的值的时候，相当于我们换了一块堆内存，然后原先的堆内存就会等待着被GC回收掉，这无形中就消耗了性能。
+###### ==在比对值类型时，如果二者值相等，则返回true，否则返回false。
+###### ==在比对引用类型时，如果二者引用的是同一个对象，则返回true，否则返回false。
+###### Equals()方法，在不重写的情况下，与==没区别。
+###### 微软重写了string的Equals()方法，使得这个方法比对的是string的字符串内容，同时也重载了==运算符，使得string在进行==比对时，得到的结果与Equals()相同，即比对字符串内容（这点区别于Java）
+###### 字符串比较的原理：从两个字符串的第一个字符开始逐个进行比较（按字符的ASCII值进行大小比较），直到出现不同的字符或遇到‘\0’为止，如果全部字符都相同，就认为两字符串相等，返回0;若出现了不相同的字符，则以第一个不相同的字符比较结果为准，若前者字符大于后者，则返回1，否则返回-1.  
+###### Compare会通过传递进来的文化信息来调用对应的比较，CompareTo则会调用与当前线程相关联的文化信息，这就意味着，如果我们进行国际化的时候，字符串比较必须使用String.Compare静态方法。而且Compare方法因为是静态的，要比CompareTo快一些，因为建议尽可能地使用String.Compare方法来代替CompareTo方法!
+###### Equals由于是非安全代码的比较，所以效率要比我们用安全代码高得多。
+https://www.jianshu.com/p/a2b4b1b7f6d3
+https://blog.csdn.net/liuchang19950703/article/details/82915380
+https://www.cnblogs.com/zhang1f/p/11409063.html
+
 #### MVC重定向：
 ` return Redirect("/Demo/Demo/Index"); `
 
