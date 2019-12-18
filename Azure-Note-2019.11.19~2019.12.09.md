@@ -254,3 +254,4 @@ app.UseAuthentication(); //在usingMVC()或route之前
 https://www.cnblogs.com/CreateMyself/p/11273732.html
 ###### 优缺点
 https://www.cnblogs.com/yuanrw/p/10089796.html
+https://www.jianshu.com/p/af8360b83a9f
